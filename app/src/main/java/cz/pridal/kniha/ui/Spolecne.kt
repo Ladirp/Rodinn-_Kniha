@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import cz.pridal.kniha.data.Doplneni
 import cz.pridal.kniha.data.Osoba
 import cz.pridal.kniha.data.Sdileni
 import cz.pridal.kniha.data.Updater
@@ -119,20 +120,40 @@ fun PrazdnaKarta(nadpis: String, vyzva: String, kontakt: String) {
 @Composable
 fun DoplnitDialog(o: Osoba?, kontakt: String, nadpis: String? = null, onHotovo: () -> Unit) {
     val ctx = LocalContext.current
-    var text by remember { mutableStateOf(if (o == null && nadpis != null) "($nadpis) " else "") }
+    val scope = rememberCoroutineScope()
+    var autor by remember { mutableStateOf(Doplneni.autor(ctx)) }
+    var text by remember { mutableStateOf("") }
+    var ukladam by remember { mutableStateOf(false) }
     AlertDialog(
-        onDismissRequest = onHotovo,
+        onDismissRequest = { if (!ukladam) onHotovo() },
         title = { Text(o?.celeJmeno?.ifBlank { null } ?: nadpis ?: "Doplnit knihu") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Napiš, co víš: jména, data, místa, historky. Pošli to $kontakt a on to do knihy dopíše. Fotky můžeš přiložit přímo ve zprávě.")
-                OutlinedTextField(text, { text = it }, minLines = 4, modifier = Modifier.fillMaxWidth())
+                Text("Napiš, co víš: jména, data, místa, historky. Uloží se to a $kontakt to ověří a dopíše do knihy.")
+                OutlinedTextField(autor, { autor = it }, label = { Text("Kdo píše") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(text, { text = it }, label = { Text("Co víš") }, minLines = 4, modifier = Modifier.fillMaxWidth())
             }
         },
         confirmButton = {
-            Button(enabled = text.isNotBlank(), onClick = { Sdileni.doplnit(ctx, o, kontakt, text.trim()); onHotovo() }) { Text("Odeslat") }
+            Button(enabled = text.isNotBlank() && !ukladam, onClick = {
+                if (!Doplneni.zapnuto) {
+                    Sdileni.doplnit(ctx, o, kontakt, (if (autor.isNotBlank()) "Od: ${autor.trim()}\n" else "") + text.trim())
+                    onHotovo(); return@Button
+                }
+                ukladam = true
+                scope.launch {
+                    val ok = Doplneni.pridej(ctx, o, nadpis, autor.trim(), text.trim())
+                    Toast.makeText(
+                        ctx,
+                        if (ok) "Uloženo a odesláno. Po ověření se to objeví v knize." else "Uloženo v telefonu. Odešle se, až bude internet.",
+                        Toast.LENGTH_LONG,
+                    ).show()
+                    ukladam = false
+                    onHotovo()
+                }
+            }) { Text(if (ukladam) "Ukládám…" else "Uložit") }
         },
-        dismissButton = { TextButton(onClick = onHotovo) { Text("Zrušit") } },
+        dismissButton = { TextButton(enabled = !ukladam, onClick = onHotovo) { Text("Zrušit") } },
     )
 }
 

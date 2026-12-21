@@ -20,6 +20,8 @@ android {
         versionCode = 100 + buildNumber
         versionName = "1.$buildNumber"
         buildConfigField("String", "REPO", "\"" + (System.getenv("GITHUB_REPOSITORY") ?: "Ladirp/Rodinn-_Kniha") + "\"")
+        // Token jen pro zakládání „issues“ s doplněními od rodiny (GitHub Secret DOPLNENI_TOKEN).
+        buildConfigField("String", "DOPLNENI_TOKEN", "\"" + (System.getenv("DOPLNENI_TOKEN") ?: "") + "\"")
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 

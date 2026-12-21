@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cz.pridal.kniha.data.Data
+import cz.pridal.kniha.data.Doplneni
 import cz.pridal.kniha.data.Rodina
 import cz.pridal.kniha.data.Updater
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,6 +33,7 @@ class KnihaViewModel(app: Application) : AndroidViewModel(app) {
             Data.stahni(app, r.verze)?.let { _rodina.value = it; _novaData.value = true }
         }
         viewModelScope.launch { _aktualizace.value = Updater.zkontroluj(app) }
+        viewModelScope.launch { Doplneni.odesliCekajici(app) }
     }
 
     fun otevri(id: String?) {

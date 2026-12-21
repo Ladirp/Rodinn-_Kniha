@@ -31,6 +31,7 @@ jobs:
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          DOPLNENI_TOKEN: ${{ secrets.DOPLNENI_TOKEN }}
 
       - name: Vydat jako Latest&Greatest
         if: github.event_name != 'pull_request'

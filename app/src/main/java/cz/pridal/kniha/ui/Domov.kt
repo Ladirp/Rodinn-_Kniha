@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cz.pridal.kniha.KnihaViewModel
+import cz.pridal.kniha.data.Doplneni
 import cz.pridal.kniha.data.Rodina
 import cz.pridal.kniha.data.Sdileni
 import cz.pridal.kniha.data.Updater
@@ -73,6 +74,20 @@ fun DomovScreen(vm: KnihaViewModel, r: Rodina) {
                 Column(Modifier.padding(20.dp)) {
                     Text(o.celeJmeno, style = MaterialTheme.typography.headlineSmall)
                     Text("Kniha předků · ${r.procentaHotovo(o.id)} % dopsáno", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+        val moje = Doplneni.seznam(ctx)
+        if (moje.isNotEmpty()) item {
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Tvoje doplnění", style = MaterialTheme.typography.titleMedium)
+                    moje.take(10).forEach { z ->
+                        Text(
+                            "${z.cas} · ${z.oKom.substringBefore(" [")} – " + if (z.odeslano) "čeká na ověření" else "čeká na odeslání",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
                 }
             }
         }
