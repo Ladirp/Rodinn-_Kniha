@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -68,7 +67,7 @@ fun KnihaScreen(r: Rodina, id: String, onZpet: () -> Unit) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onZpet) { Text("‹ Knihy") }
             Spacer(Modifier.weight(1f))
-            Text(strany[pager.currentPage].nazev, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            Text(r.osoba(id)?.celeJmeno ?: "", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.weight(1f))
             Text("${pager.currentPage + 1}/${strany.size}", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(end = 12.dp))
         }
@@ -172,16 +171,30 @@ private fun StranaGenerace(r: Rodina, gen: List<List<Osoba?>>, g: Int) {
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        itemsIndexed(radek) { i, o ->
-            // U neznámého předka ukaž kartu, jen když známe jeho dítě (jinak by kniha byla plná prázdných stránek).
-            val ditekZname = gen.getOrNull(g - 1)?.getOrNull(i / 2) != null
-            when {
-                o != null -> OsobaKarta(o, Rodina.vztah(g, i), r.kontakt)
-                ditekZname -> PrazdnaKarta(Rodina.vztah(g, i), i % 2 == 1, r.kontakt)
+        for (par in 0 until radek.size / 2) {
+            val dite = gen.getOrNull(g - 1)?.getOrNull(par) ?: continue
+            val otec = radek[par * 2]
+            val matka = radek[par * 2 + 1]
+            val kdo = popis(g - 1, par, dite)
+            if (otec == null && matka == null) {
+                item { PrazdnaKarta(if (g == 1) "Tvoji rodiče" else "Rodiče osoby: $kdo", "Jak se jmenovali, kdy a kde se narodili? Pomoz knihu dopsat.", r.kontakt) }
+            } else {
+                for ((k, o) in listOf(otec, matka).withIndex()) item {
+                    val vztah = Rodina.vztah(g, par * 2 + k)
+                    if (o != null) OsobaKarta(o, vztah, r.kontakt, puvod = if (g >= 2) "rodič osoby: $kdo" else null)
+                    else PrazdnaKarta(
+                        if (g == 1) vztah.replaceFirstChar { it.uppercase() } else "${vztah.replaceFirstChar { it.uppercase() }} (rodič osoby: $kdo)",
+                        "Víš, jak se jmenoval${if (k == 1) "a" else ""}? Pomoz knihu dopsat.", r.kontakt,
+                    )
+                }
             }
         }
     }
 }
+
+/** Krátký popis osoby pro nadpisy: „děda Alois Přidal“, „ty“. */
+private fun popis(g: Int, i: Int, o: Osoba): String =
+    if (g == 0) "ty" else "${Rodina.vztah(g, i).substringBefore(" z ")} ${if (o.jmenoNeznamo) o.prijmeni else o.celeJmeno}"
 
 @Composable
 private fun StranaMista(r: Rodina) {
@@ -208,15 +221,23 @@ private fun StranaMista(r: Rodina) {
 private fun StranaHadanky(r: Rodina, gen: List<List<Osoba?>>) {
     var obecne by remember { mutableStateOf(false) }
     val otazky = buildList {
-        gen.forEachIndexed { g, radek ->
-            radek.forEachIndexed { i, o ->
-                if (g == 0) return@forEachIndexed
-                val vztah = Rodina.vztah(g, i)
-                val otazka = o?.otazka
-                when {
-                    otazka != null -> add(vztah to otazka)
-                    o == null && gen.getOrNull(g - 1)?.getOrNull(i / 2) != null && g <= 3 ->
-                        add(vztah to "Jak se jmenoval${if (i % 2 == 1) "a" else ""}, kdy a kde se narodil${if (i % 2 == 1) "a" else ""}?")
+        for (g in 1 until gen.size) {
+            val radek = gen[g]
+            for (par in 0 until radek.size / 2) {
+                val dite = gen[g - 1].getOrNull(par) ?: continue
+                val otec = radek[par * 2]
+                val matka = radek[par * 2 + 1]
+                for ((k, o) in listOf(otec, matka).withIndex()) {
+                    val otazka = o?.otazka ?: continue
+                    add(popis(g, par * 2 + k, o) to otazka)
+                }
+                if (g <= 3) {
+                    val kdo = popis(g - 1, par, dite)
+                    when {
+                        otec == null && matka == null -> add("Rodiče osoby: $kdo" to "Jak se jmenovali, kdy a kde se narodili?")
+                        otec == null -> add("Táta osoby: $kdo" to "Jak se jmenoval, kdy a kde se narodil?")
+                        matka == null -> add("Máma osoby: $kdo" to "Jak se jmenovala, kdy a kde se narodila?")
+                    }
                 }
             }
         }

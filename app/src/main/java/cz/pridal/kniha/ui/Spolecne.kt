@@ -49,7 +49,7 @@ fun Stitek(text: String) {
 
 /** Karta jedné osoby v knize. */
 @Composable
-fun OsobaKarta(o: Osoba, vztah: String?, kontakt: String, modifier: Modifier = Modifier) {
+fun OsobaKarta(o: Osoba, vztah: String?, kontakt: String, modifier: Modifier = Modifier, puvod: String? = null) {
     var doplnit by remember { mutableStateOf(false) }
     Card(
         modifier.fillMaxWidth(),
@@ -59,6 +59,7 @@ fun OsobaKarta(o: Osoba, vztah: String?, kontakt: String, modifier: Modifier = M
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             vztah?.let { Text(it.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
+            puvod?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             Text(
                 if (o.jmenoNeznamo) "${o.prijmeni} (křestní jméno zatím neznáme)" else o.celeJmeno,
                 style = MaterialTheme.typography.titleLarge,
@@ -85,11 +86,7 @@ fun OsobaKarta(o: Osoba, vztah: String?, kontakt: String, modifier: Modifier = M
                 }
             }
             o.otazka?.let {
-                Surface(color = MaterialTheme.colorScheme.tertiaryContainer, shape = RoundedCornerShape(12.dp), modifier = Modifier.padding(top = 6.dp)) {
-                    Column(Modifier.padding(14.dp)) {
-                        Text("Hádanka: $it", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    }
-                }
+                Text("Hádanku k této osobě najdeš na konci knihy.", style = MaterialTheme.typography.bodySmall, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             OutlinedButton(onClick = { doplnit = true }, modifier = Modifier.padding(top = 4.dp)) { Text("Vím něco víc") }
         }
@@ -102,22 +99,21 @@ private fun Udaj(nazev: String, hodnota: String) {
     Row { Text("$nazev: ", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold); Text(hodnota, style = MaterialTheme.typography.bodyMedium) }
 }
 
-/** Karta pro předka, o kterém zatím nevíme nic. */
+/** Karta pro předka (nebo pár předků), o kterém zatím nevíme nic. */
 @Composable
-fun PrazdnaKarta(vztah: String, zena: Boolean, kontakt: String) {
+fun PrazdnaKarta(nadpis: String, vyzva: String, kontakt: String) {
     var doplnit by remember { mutableStateOf(false) }
     Card(
         Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(vztah.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            Text("Tady kniha zatím mlčí…", style = MaterialTheme.typography.titleMedium, fontStyle = FontStyle.Italic)
-            Text("Víš, jak se jmenoval${if (zena) "a" else ""}? Pomoz knihu dopsat.", style = MaterialTheme.typography.bodyMedium)
+            Text(nadpis, style = MaterialTheme.typography.titleMedium)
+            Text("Tady kniha zatím mlčí… $vyzva", style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
             OutlinedButton(onClick = { doplnit = true }) { Text("Vím něco víc") }
         }
     }
-    if (doplnit) DoplnitDialog(null, kontakt, nadpis = vztah) { doplnit = false }
+    if (doplnit) DoplnitDialog(null, kontakt, nadpis = nadpis) { doplnit = false }
 }
 
 @Composable

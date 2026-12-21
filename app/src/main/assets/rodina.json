@@ -1,85 +1,213 @@
 {
- "verze": 1,
+ "verze": 2,
  "vydani": "1. vydání · Vánoce 2026",
  "kontakt": "Aleš",
- "knihy": ["ales", "milos", "zuzana", "stanislav", "marie"],
+ "knihy": [
+  "ales",
+  "milos",
+  "zuzana",
+  "stanislav",
+  "marie"
+ ],
  "osoby": [
-  {"id": "ales", "jmeno": "Aleš", "prijmeni": "Přidal", "pohlavi": "M", "zije": true,
-   "narozeni": {"misto": "Zábřeh"}, "bydliste": "Třeština",
-   "otec": "stanislav", "matka": "marie"},
-  {"id": "milos", "jmeno": "Miloš", "prijmeni": "Přidal", "pohlavi": "M", "zije": true,
-   "otec": "stanislav", "matka": "marie"},
-  {"id": "zuzana", "jmeno": "Zuzana", "prijmeni": "Přidalová", "pohlavi": "Z", "zije": true,
-   "otec": "stanislav", "matka": "marie"},
-
-  {"id": "stanislav", "jmeno": "Stanislav", "prijmeni": "Přidal", "pohlavi": "M", "zije": true,
-   "otec": "alois1911", "matka": "marie1913",
-   "poznamka": "Otcova strana rodiny žila v Třeštině a v Mohelnici."},
-  {"id": "marie", "jmeno": "Marie", "prijmeni": "Přidalová", "rodne": "Jelítková", "pohlavi": "Z", "zije": true,
-   "otec": "jelitek", "matka": "aloisie",
-   "poznamka": "Mámina strana rodiny žila v Lukavici, v Mohelnici a ve Zvoli."},
-
-  {"id": "alois1911", "jmeno": "Alois", "prijmeni": "Přidal", "pohlavi": "M",
-   "narozeni": {"rok": "1911"}, "umrti": {"rok": "1980"}, "pohrben": "Třeština",
+  {
+   "id": "ales",
+   "jmeno": "Aleš",
+   "prijmeni": "Přidal",
+   "pohlavi": "M",
+   "zije": true,
+   "narozeni": {
+    "misto": "Zábřeh"
+   },
+   "bydliste": "Třeština",
+   "otec": "stanislav",
+   "matka": "marie"
+  },
+  {
+   "id": "milos",
+   "jmeno": "Miloš",
+   "prijmeni": "Přidal",
+   "pohlavi": "M",
+   "zije": true,
+   "otec": "stanislav",
+   "matka": "marie"
+  },
+  {
+   "id": "zuzana",
+   "jmeno": "Zuzana",
+   "prijmeni": "Přidalová",
+   "pohlavi": "Z",
+   "zije": true,
+   "otec": "stanislav",
+   "matka": "marie"
+  },
+  {
+   "id": "stanislav",
+   "jmeno": "Stanislav",
+   "prijmeni": "Přidal",
+   "pohlavi": "M",
+   "zije": true,
+   "otec": "alois1911",
+   "matka": "marie1913",
+   "poznamka": "Otcova strana rodiny žila v Třeštině a v Mohelnici."
+  },
+  {
+   "id": "marie",
+   "jmeno": "Marie",
+   "prijmeni": "Přidalová",
+   "rodne": "Jelítková",
+   "pohlavi": "Z",
+   "zije": true,
+   "otec": "jelitek",
+   "matka": "aloisie",
+   "poznamka": "Mámina strana rodiny žila v Lukavici, v Mohelnici a ve Zvoli."
+  },
+  {
+   "id": "alois1911",
+   "jmeno": "Alois",
+   "prijmeni": "Přidal",
+   "pohlavi": "M",
+   "narozeni": {
+    "rok": "1911"
+   },
+   "umrti": {
+    "rok": "1980"
+   },
+   "pohrben": "Třeština",
    "pribehy": [
-    {"nadpis": "Cvičitel mohelnického Sokola",
-     "text": "V roce 1948 se v Mohelnici konal slet. Cvičence a cvičenky z Mohelnice tehdy vedl „A. Pridal“ spolu s B. Zahradovou a M. Vítkem. Podle rodiny to byl právě děda Alois.",
+    {
+     "nadpis": "Cvičitel mohelnického Sokola",
+     "text": "V roce 1948 se v Mohelnici konal slet. Cvičence a cvičenky z Mohelnice tehdy vedl „A. Pridal“ spolu s B. Zahradovou a M. Vítkem. Podle rodiny to byl právě Alois Přidal (1911–1980).",
      "zdroj": "Z historie Sokola na severní Moravě (2002), nalezeno v České digitální knihovně",
-     "overeno": false}
-   ]},
-  {"id": "marie1913", "jmeno": "Marie", "prijmeni": "Přidalová", "rodne": "Jarmarová", "pohlavi": "Z",
-   "narozeni": {"rok": "1913"}, "umrti": {"rok": "1991"}, "pohrben": "Třeština",
-   "otec": "josef1886", "matka": "marie1887"},
-
-  {"id": "jelitek", "jmeno": "", "prijmeni": "Jelítek", "pohlavi": "M",
-   "otazka": "Jak se jmenoval děda Jelítek, kdy se narodil a kde je pohřbený?"},
-  {"id": "aloisie", "jmeno": "Aloisie", "prijmeni": "Jelítková", "rodne": "Patrovská", "pohlavi": "Z",
+     "overeno": false
+    }
+   ]
+  },
+  {
+   "id": "marie1913",
+   "jmeno": "Marie",
+   "prijmeni": "Přidalová",
+   "rodne": "Jarmarová",
+   "pohlavi": "Z",
+   "narozeni": {
+    "rok": "1913"
+   },
+   "umrti": {
+    "rok": "1991"
+   },
+   "pohrben": "Třeština",
+   "otec": "josef1886",
+   "matka": "marie1887"
+  },
+  {
+   "id": "jelitek",
+   "jmeno": "",
+   "prijmeni": "Jelítek",
+   "pohlavi": "M",
+   "otazka": "Jak se pan Jelítek jmenoval křestním jménem, kdy se narodil a kde je pohřbený?"
+  },
+  {
+   "id": "aloisie",
+   "jmeno": "Aloisie",
+   "prijmeni": "Jelítková",
+   "rodne": "Patrovská",
+   "pohlavi": "Z",
    "otec": "patrovsky",
-   "otazka": "Kdy se babička Aloisie narodila? Bylo její rodné příjmení opravdu Patrovská?",
-   "poznamka": "Měla sestru (vlastní nebo nevlastní), která se jmenovala Petříková."},
-
-  {"id": "josef1886", "jmeno": "Josef", "prijmeni": "Jarmar", "pohlavi": "M",
-   "narozeni": {"rok": "1886"}, "umrti": {"rok": "1977"}, "pohrben": "Třeština",
-   "nejiste": "Leží ve stejném hrobě jako děda Alois a babička Marie. Nejspíš to byl babiččin otec, ještě to ověříme v matrice."},
-  {"id": "marie1887", "jmeno": "Marie", "prijmeni": "Jarmarová", "pohlavi": "Z",
-   "narozeni": {"rok": "1887"}, "umrti": {"rok": "1945"}, "pohrben": "Třeština",
-   "nejiste": "Leží ve stejném hrobě jako děda Alois a babička Marie. Nejspíš to byla babiččina matka, ještě to ověříme v matrice."},
-  {"id": "patrovsky", "jmeno": "", "prijmeni": "Patrovský", "pohlavi": "M", "povolani": "pilníkář (vyučil se v Americe)",
+   "otazka": "Kdy se Aloisie Jelítková narodila? Bylo její rodné příjmení opravdu Patrovská?",
+   "poznamka": "Měla sestru (vlastní nebo nevlastní), která se jmenovala Petříková."
+  },
+  {
+   "id": "josef1886",
+   "jmeno": "Josef",
+   "prijmeni": "Jarmar",
+   "pohlavi": "M",
+   "narozeni": {
+    "rok": "1886"
+   },
+   "umrti": {
+    "rok": "1977"
+   },
+   "pohrben": "Třeština",
+   "nejiste": "Leží ve stejném hrobě jako Alois a Marie Přidalovi. Nejspíš to byl otec Marie Přidalové (rozené Jarmarové), ještě to ověříme v matrice."
+  },
+  {
+   "id": "marie1887",
+   "jmeno": "Marie",
+   "prijmeni": "Jarmarová",
+   "pohlavi": "Z",
+   "narozeni": {
+    "rok": "1887"
+   },
+   "umrti": {
+    "rok": "1945"
+   },
+   "pohrben": "Třeština",
+   "nejiste": "Leží ve stejném hrobě jako Alois a Marie Přidalovi. Nejspíš to byla matka Marie Přidalové (rozené Jarmarové), ještě to ověříme v matrice."
+  },
+  {
+   "id": "patrovsky",
+   "jmeno": "",
+   "prijmeni": "Patrovský",
+   "pohlavi": "M",
+   "povolani": "pilníkář (vyučil se v Americe)",
    "otazka": "Jak se pradědeček Patrovský jmenoval a kdy se narodil? Nemá někdo jeho fotku?",
    "pribehy": [
-    {"nadpis": "Na palubě lodi, která zachraňovala trosečníky z Titanicu",
-     "text": "Pradědeček se vyučil v Americe pilníkářem. V dubnu 1912 se lodí Carpathia vracel z New Yorku domů do Evropy. V noci na 15. dubna Carpathia jako první připlula k místu, kde se potopil Titanic, a zachránila přes 700 lidí. Pradědeček byl jedním z cestujících, kteří tu noc viděli záchranu na vlastní oči.",
+    {
+     "nadpis": "Na palubě lodi, která zachraňovala trosečníky z Titanicu",
+     "text": "Pan Patrovský se vyučil v Americe pilníkářem. V dubnu 1912 se lodí Carpathia vracel z New Yorku domů do Evropy. V noci na 15. dubna Carpathia jako první připlula k místu, kde se potopil Titanic, a zachránila přes 700 lidí. Byl jedním z cestujících, kteří tu noc viděli záchranu na vlastní oči.",
      "zdroj": "Rodinné vyprávění. Seznam cestujících 3. třídy Carpathie se nedochoval veřejně, proto to zatím nejde ověřit.",
-     "overeno": false}
-   ]}
+     "overeno": false
+    }
+   ]
+  }
  ],
  "mista": [
-  {"nazev": "Třeština", "fakta": [
-   "První písemná zmínka pochází z roku 1353.",
-   "Od roku 2017 je vesnickou památkovou zónou.",
-   "Vodní elektrárna z roku 1922 je národní kulturní památkou.",
-   "Novogotický kostel svatého Antonína Paduánského byl postaven v letech 1865–1866. Do té doby Třeština neměla vlastní kostel.",
-   "Na návsi stojí pomník padlým v 1. světové válce „Na stráž“ od sochaře Vojtěcha Suchardy z roku 1922.",
-   "Selské usedlosti s arkádami pocházejí z let 1837 a 1844."]},
-  {"nazev": "Mohelnice", "fakta": [
-   "První písemná zmínka je z roku 1141, kdy město patřilo olomouckému biskupství.",
-   "Jako město se Mohelnice připomíná od roku 1273.",
-   "Roku 1424 ji dobyli husité.",
-   "Kostel svatého Tomáše Becketa se připomíná už roku 1247."]},
-  {"nazev": "Lukavice", "fakta": [
-   "První písemná zmínka pochází z roku 1273.",
-   "Na návsi stojí smírčí kříž ze 16. století.",
-   "Raně barokní boží muka u čp. 51 jsou z roku 1662.",
-   "Narodil se tu spisovatel Emilián Božetěch Glocar (1906–1985)."]},
-  {"nazev": "Zvole", "fakta": [
-   "První písemná zmínka pochází z roku 1273.",
-   "Jméno vesnice pochází ze starého slova „zvóle“, což bylo právo užívat obecní pastviny a lovit zvěř a ryby.",
-   "Pocházel odsud šlechtický rod Zvolských ze Zvole, kterému v 15. století patřil třeba Kolštejn nebo Hlučín.",
-   "Stará tvrz ze 13. století byla zbořena roku 1972. Její kamenné erby jsou dnes v kostele.",
-   "Novogotický kostel Neposkvrněného početí Panny Marie je z roku 1862."]},
-  {"nazev": "Zábřeh", "fakta": [
-   "První písemná zmínka pochází z roku 1254.",
-   "Jako město se Zábřeh připomíná od roku 1278.",
-   "V letech 1622–1848 patřil Lichtenštejnům."]}
+  {
+   "nazev": "Třeština",
+   "fakta": [
+    "První písemná zmínka pochází z roku 1353.",
+    "Od roku 2017 je vesnickou památkovou zónou.",
+    "Vodní elektrárna z roku 1922 je národní kulturní památkou.",
+    "Novogotický kostel svatého Antonína Paduánského byl postaven v letech 1865–1866. Do té doby Třeština neměla vlastní kostel.",
+    "Na návsi stojí pomník padlým v 1. světové válce „Na stráž“ od sochaře Vojtěcha Suchardy z roku 1922.",
+    "Selské usedlosti s arkádami pocházejí z let 1837 a 1844."
+   ]
+  },
+  {
+   "nazev": "Mohelnice",
+   "fakta": [
+    "První písemná zmínka je z roku 1141, kdy město patřilo olomouckému biskupství.",
+    "Jako město se Mohelnice připomíná od roku 1273.",
+    "Roku 1424 ji dobyli husité.",
+    "Kostel svatého Tomáše Becketa se připomíná už roku 1247."
+   ]
+  },
+  {
+   "nazev": "Lukavice",
+   "fakta": [
+    "První písemná zmínka pochází z roku 1273.",
+    "Na návsi stojí smírčí kříž ze 16. století.",
+    "Raně barokní boží muka u čp. 51 jsou z roku 1662.",
+    "Narodil se tu spisovatel Emilián Božetěch Glocar (1906–1985)."
+   ]
+  },
+  {
+   "nazev": "Zvole",
+   "fakta": [
+    "První písemná zmínka pochází z roku 1273.",
+    "Jméno vesnice pochází ze starého slova „zvóle“, což bylo právo užívat obecní pastviny a lovit zvěř a ryby.",
+    "Pocházel odsud šlechtický rod Zvolských ze Zvole, kterému v 15. století patřil třeba Kolštejn nebo Hlučín.",
+    "Stará tvrz ze 13. století byla zbořena roku 1972. Její kamenné erby jsou dnes v kostele.",
+    "Novogotický kostel Neposkvrněného početí Panny Marie je z roku 1862."
+   ]
+  },
+  {
+   "nazev": "Zábřeh",
+   "fakta": [
+    "První písemná zmínka pochází z roku 1254.",
+    "Jako město se Zábřeh připomíná od roku 1278.",
+    "V letech 1622–1848 patřil Lichtenštejnům."
+   ]
+  }
  ]
 }
