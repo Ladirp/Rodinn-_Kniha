@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -28,7 +30,7 @@ android {
             val b64 = System.getenv("SIGNING_KEYSTORE_B64")
             if (!b64.isNullOrBlank()) {
                 val f = layout.buildDirectory.file("signing.jks").get().asFile
-                f.parentFile.mkdirs(); f.writeBytes(java.util.Base64.getDecoder().decode(b64.trim()))
+                f.parentFile.mkdirs(); f.writeBytes(Base64.getDecoder().decode(b64.trim()))
                 storeFile = f
                 storePassword = System.getenv("SIGNING_STORE_PASSWORD")
                 keyAlias = System.getenv("SIGNING_KEY_ALIAS")
