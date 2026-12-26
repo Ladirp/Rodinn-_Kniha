@@ -1,5 +1,5 @@
 {
- "verze": 2,
+ "verze": 3,
  "vydani": "1. vydání · Vánoce 2026",
  "kontakt": "Aleš",
  "knihy": [
@@ -110,11 +110,12 @@
    "id": "aloisie",
    "jmeno": "Aloisie",
    "prijmeni": "Jelítková",
-   "rodne": "Patrovská",
+   "rodne": "Jelitíková",
    "pohlavi": "Z",
-   "otec": "patrovsky",
-   "otazka": "Kdy se Aloisie Jelítková narodila? Bylo její rodné příjmení opravdu Patrovská?",
-   "poznamka": "Měla sestru (vlastní nebo nevlastní), která se jmenovala Petříková."
+   "otec": "alois1869",
+   "otazka": "Kdy a kde se Aloisie narodila? Byla dcerou Aloise Jelitíka z jeho druhého manželství se Zdeňkou Malíčkovou? A odkud se v rodině vzalo jméno Patrovská?",
+   "poznamka": "Měla nevlastní sestru Blaženu Petříkovou (Aloisova nevlastní dcera, narozená asi 1914).",
+   "nejiste": "Že byla rozená Jelitíková a dcerou Aloise Jelitíka, vyplývá z novin a z toho, že jeho věci darovala muzeu v Mohelnici spolu s Blaženou Petříkovou. Rodný list nebo matrika to ještě potvrdí. Dříve se v rodině říkalo, že byla rozená Patrovská."
   },
   {
    "id": "josef1886",
@@ -145,18 +146,50 @@
    "nejiste": "Leží ve stejném hrobě jako Alois a Marie Přidalovi. Nejspíš to byla matka Marie Přidalové (rozené Jarmarové), ještě to ověříme v matrice."
   },
   {
-   "id": "patrovsky",
-   "jmeno": "",
-   "prijmeni": "Patrovský",
+   "id": "alois1869",
+   "jmeno": "Alois",
+   "prijmeni": "Jelitík",
    "pohlavi": "M",
-   "povolani": "pilníkář (vyučil se v Americe)",
-   "otazka": "Jak se pradědeček Patrovský jmenoval a kdy se narodil? Nemá někdo jeho fotku?",
+   "narozeni": {
+    "rok": "asi 1869",
+    "misto": "Buchlovice"
+   },
+   "umrti": {
+    "rok": "1952"
+   },
+   "bydliste": "Mohelnice, Okružní 25",
+   "povolani": "pilníkář",
+   "odkazy": [
+    {
+     "text": "Záznam o příjezdu do Ameriky (Ellis Island, 1906)",
+     "url": "https://www.statueofliberty.org/arrival-details/?id=JFCR-J3T"
+    }
+   ],
+   "otazka": "Nemá někdo fotku pradědečka Aloise Jelitíka? Jak se jmenovala jeho první žena z Mohelnice?",
    "pribehy": [
     {
+     "nadpis": "Pilníkář z Buchlovic",
+     "text": "Alois Jelitík pocházel z Buchlovic a vyučil se pilníkářem. Už v roce 1900 měl v Buchlovicích vlastní dílnu pro tři dělníky, kterou pak prodal. Po návratu z Ameriky měl pilníkářskou živnost v Mohelnici, na Okružní ulici číslo 25. Zemřel v roce 1952.",
+     "zdroj": "Moravské noviny 14. 8. 1900; adresáře ČSR 1927–1936; Československý denník 15. 11. 1931; Hanácké noviny 15. 7. 1998",
+     "overeno": true
+    },
+    {
+     "nadpis": "Cesta do Ameriky",
+     "text": "22. května 1906 připlul Alois Jelitík lodí Nieuw Amsterdam z Rotterdamu do New Yorku a prošel přistěhovaleckou stanicí Ellis Island. Bylo mu 37 let, byl ženatý a jako poslední bydliště uvedl Buchlovice. V Americe zůstal až do roku 1913.",
+     "zdroj": "Seznam cestujících Ellis Island, 22. 5. 1906 (Statue of Liberty – Ellis Island Foundation)",
+     "overeno": true
+    },
+    {
      "nadpis": "Na palubě lodi, která zachraňovala trosečníky z Titanicu",
-     "text": "Pan Patrovský se vyučil v Americe pilníkářem. V dubnu 1912 se lodí Carpathia vracel z New Yorku domů do Evropy. V noci na 15. dubna Carpathia jako první připlula k místu, kde se potopil Titanic, a zachránila přes 700 lidí. Byl jedním z cestujících, kteří tu noc viděli záchranu na vlastní oči.",
-     "zdroj": "Rodinné vyprávění. Seznam cestujících 3. třídy Carpathie se nedochoval veřejně, proto to zatím nejde ověřit.",
-     "overeno": false
+     "text": "V noci na 15. dubna 1912 byl Alois Jelitík na lodi Carpathia, která jako první připlula k místu, kde se potopil Titanic, a zachránila přes 700 lidí. Za pomoc při záchraně dostal od paroplavební společnosti pamětní list s obrazem Titanicu a pár dolarů. Ten list má dnes muzeum v Mohelnici. Noviny ho označily za možná jediného Čecha mezi zachránci.",
+     "zdroj": "Lidové noviny 6. 5. 1998; Hradecké noviny 6. 5. 1998; Hanácké noviny 15. 7. 1998 (vyprávění Blaženy Petříkové)",
+     "overeno": true
+    },
+    {
+     "nadpis": "Návrat domů a druhá rodina",
+     "text": "V roce 1913 se Jelitíkovi vrátili z Ameriky do Mohelnice. První žena mu zemřela a v roce 1920 si vzal Zdeňku Malíčkovou z Loštic, která měla šestiletou dceru Blaženu (později Petříkovou). Blažena si otčímovo vyprávění o Titanicu pamatovala celý život.",
+     "zdroj": "Hanácké noviny 15. 7. 1998",
+     "overeno": true
     }
    ]
   }

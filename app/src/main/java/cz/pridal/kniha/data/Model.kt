@@ -7,6 +7,8 @@ data class Udalost(val rok: String?, val datum: String?, val misto: String?) {
     val text: String? get() = listOfNotNull(datum ?: rok, misto?.let { "($it)" }).joinToString(" ").ifBlank { null }
 }
 
+data class Odkaz(val text: String, val url: String)
+
 data class Pribeh(val nadpis: String, val text: String, val zdroj: String?, val overeno: Boolean)
 
 data class Osoba(
@@ -27,6 +29,7 @@ data class Osoba(
     val nejiste: String?,
     val otazka: String?,
     val pribehy: List<Pribeh>,
+    val odkazy: List<Odkaz> = emptyList(),
 ) {
     val celeJmeno: String
         get() = listOf(jmeno, prijmeni).filter { it.isNotBlank() }.joinToString(" ")
@@ -143,6 +146,10 @@ data class Rodina(
             otazka = o.str("otazka"),
             pribehy = o.optJSONArray("pribehy")?.objects()?.map {
                 Pribeh(it.getString("nadpis"), it.getString("text"), it.str("zdroj"), it.optBoolean("overeno", false))
+            } ?: emptyList(),
+            odkazy = o.optJSONArray("odkazy")?.objects()?.mapNotNull {
+                val url = it.optString("url")
+                if (url.startsWith("https://")) Odkaz(it.optString("text").ifBlank { url }, url) else null
             } ?: emptyList(),
         )
 

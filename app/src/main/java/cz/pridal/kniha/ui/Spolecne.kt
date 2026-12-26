@@ -1,5 +1,7 @@
 package cz.pridal.kniha.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.platform.LocalUriHandler
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -72,6 +74,14 @@ fun OsobaKarta(o: Osoba, vztah: String?, kontakt: String, modifier: Modifier = M
             o.povolani?.let { Udaj("Povolání", it) }
             o.pohrben?.let { Udaj("Pohřben${if (o.muz) "" else "a"}", it) }
             o.poznamka?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            if (o.odkazy.isNotEmpty()) {
+                val uri = LocalUriHandler.current
+                o.odkazy.forEach { od ->
+                    TextButton(onClick = { runCatching { uri.openUri(od.url) } }, contentPadding = PaddingValues(0.dp)) {
+                        Text("🔗 ${od.text}", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
             o.nejiste?.let {
                 Spacer(Modifier.height(2.dp)); Stitek("zatím neověřeno")
                 Text(it, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
