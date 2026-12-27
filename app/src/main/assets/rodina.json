@@ -1,5 +1,5 @@
 {
- "verze": 5,
+ "verze": 6,
  "vydani": "1. vydání · Vánoce 2026",
  "kontakt": "Aleš",
  "knihy": [
@@ -175,16 +175,7 @@
    "prijmeni": "Přidal",
    "pohlavi": "M",
    "bydliste": "Haňovice u Litovle",
-   "otazka": "Kdy se narodil pradědeček Alois Přidal z Haňovic a čím se živil?",
-   "nejiste": "V roce 1956 byl předsedou JZD v Haňovicích „A. Přidal“. Nevíme, jestli to byl on.",
-   "pribehy": [
-    {
-     "nadpis": "Tisíciletá mince z pole",
-     "text": "14. března 1956 našel předseda haňovického JZD A. Přidal na čerstvě zoraném poli v trati „U boží muky“ stříbrný denár českého knížete Spytihněva II. z let 1048 až 1054. Jestli to byl pradědeček, zatím nevíme.",
-     "zdroj": "Vlastivědný věstník moravský 2014",
-     "overeno": false
-    }
-   ]
+   "otazka": "Kdy se narodil pradědeček Alois Přidal z Haňovic a čím se živil?"
   },
   {
    "id": "frantiska",
@@ -193,6 +184,25 @@
    "rodne": "Sedlářová",
    "pohlavi": "Z",
    "otazka": "Odkud pocházela prababička Františka, rozená Sedlářová?"
+  },
+  {
+   "id": "eduard",
+   "jmeno": "Eduard",
+   "prijmeni": "Přidal",
+   "pohlavi": "M",
+   "otec": "alois_st",
+   "matka": "frantiska",
+   "bydliste": "Haňovice u Litovle",
+   "poznamka": "Bratr dědy Aloise, v rodině mu říkali Eda. Podle adresářů z let 1931 a 1934 měl v Haňovicích zahradnictví a později byl předsedou haňovického družstva.",
+   "otazka": "Kdy se strýc Eda Přidal narodil a měl děti?",
+   "pribehy": [
+    {
+     "nadpis": "Tisíciletá mince z pole",
+     "text": "14. března 1956 našel předseda haňovického JZD na čerstvě zoraném poli v trati „U boží muky“ stříbrný denár českého knížete Spytihněva II. z let 1048 až 1054. Podle rodiny byl tím předsedou Eda Přidal, dědův bratr. Mince je stará skoro tisíc let.",
+     "zdroj": "Vlastivědný věstník moravský 2014 (uvádí „A. Přidal“); že to byl Eda, ví rodina",
+     "overeno": true
+    }
+   ]
   },
   {
    "id": "aloisie_f",
@@ -308,7 +318,7 @@
     "Vesnice u Litovle, kde se v roce 1911 narodil děda Alois Přidal.",
     "Roku 1480 koupil díl Haňovic Jan Zoubek ze Zdětína a jeho syn si tu na místě dvora postavil tvrz. Jiný syn, Bernart Zoubek ze Zdětína, byl v letech 1540–41 olomouckým biskupem (Vlastivěda střední a severní Moravy, 1942).",
     "Přidalové žili v Haňovicích už v 19. století. V roce 1834 se tu narodila Františka Přidalová, sestřenice dědečka spisovatele Jana Čepa (Z paměti literární Olomouce, 2006). Jestli je s námi příbuzná, zatím nevíme.",
-    "V roce 1956 se na haňovickém poli našel stříbrný denár knížete Spytihněva II. z 11. století."
+    "V roce 1956 našel dědův bratr Eda Přidal, tehdy předseda družstva, na haňovickém poli stříbrný denár knížete Spytihněva II. z 11. století."
    ]
   }
  ]
