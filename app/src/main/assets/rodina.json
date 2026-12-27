@@ -1,5 +1,5 @@
 {
- "verze": 4,
+ "verze": 5,
  "vydani": "1. vydání · Vánoce 2026",
  "kontakt": "Aleš",
  "knihy": [
@@ -49,7 +49,10 @@
    "zije": true,
    "otec": "alois1911",
    "matka": "marie1913",
-   "poznamka": "Otcova strana rodiny žila v Třeštině a v Mohelnici."
+   "poznamka": "Narodil se v Šumperku. Otcova strana rodiny žila v Haňovicích u Litovle, v Mohelnici a v Třeštině.",
+   "narozeni": {
+    "misto": "Šumperk"
+   }
   },
   {
    "id": "marie",
@@ -68,7 +71,8 @@
    "prijmeni": "Přidal",
    "pohlavi": "M",
    "narozeni": {
-    "rok": "1911"
+    "datum": "20. 8. 1911",
+    "misto": "Haňovice u Litovle"
    },
    "umrti": {
     "rok": "1980"
@@ -76,12 +80,22 @@
    "pohrben": "Třeština",
    "pribehy": [
     {
+     "nadpis": "Student z Haňovic",
+     "text": "Alois Přidal z Haňovic chodil v letech 1923 až 1930 na českou reálku v Litovli. Později se stal odborným učitelem a s rodinou bydlel v Mohelnici ve Fučíkově ulici.",
+     "zdroj": "Roční zprávy české obecní reálky v Litovli 1923–1930 („Přidal Alois z Haňovic“); rodný list Stanislava Přidala z r. 1954",
+     "overeno": true
+    },
+    {
      "nadpis": "Cvičitel mohelnického Sokola",
      "text": "V roce 1948 se v Mohelnici konal slet. Cvičence a cvičenky z Mohelnice tehdy vedl „A. Pridal“ spolu s B. Zahradovou a M. Vítkem. Podle rodiny to byl právě Alois Přidal (1911–1980).",
      "zdroj": "Z historie Sokola na severní Moravě (2002), nalezeno v České digitální knihovně",
      "overeno": false
     }
-   ]
+   ],
+   "povolani": "odborný učitel",
+   "bydliste": "Mohelnice, Fučíkova 15 (1954)",
+   "otec": "alois_st",
+   "matka": "frantiska"
   },
   {
    "id": "marie1913",
@@ -90,14 +104,15 @@
    "rodne": "Jarmarová",
    "pohlavi": "Z",
    "narozeni": {
-    "rok": "1913"
+    "datum": "29. 11. 1913",
+    "misto": "Třeština"
    },
    "umrti": {
     "rok": "1991"
    },
    "pohrben": "Třeština",
    "otec": "josef1886",
-   "matka": "marie1887"
+   "matka": "aloisie_f"
   },
   {
    "id": "jelitek",
@@ -120,7 +135,7 @@
   {
    "id": "josef1886",
    "jmeno": "Josef",
-   "prijmeni": "Jarmar",
+   "prijmeni": "Jarmara",
    "pohlavi": "M",
    "narozeni": {
     "rok": "1886"
@@ -129,7 +144,16 @@
     "rok": "1977"
    },
    "pohrben": "Třeština",
-   "nejiste": "Leží ve stejném hrobě jako Alois a Marie Přidalovi. Nejspíš to byl otec Marie Přidalové (rozené Jarmarové), ještě to ověříme v matrice."
+   "poznamka": "Otec Marie Přidalové. Na náhrobku je psán Jarmar, v úředních papírech Jarmara.",
+   "povolani": "rolník v Třeštině",
+   "pribehy": [
+    {
+     "nadpis": "Rolník a ředitel mlékárny",
+     "text": "Josef Jarmara byl rolníkem v Třeštině. V roce 1924 byl jednatelem družstva, které do Třeštiny a Stavenice přivádělo elektřinu, a v roce 1935 ředitelem třeštinského mlékařského družstva.",
+     "zdroj": "Chytilův adresář 1924; Zemědělská ročenka 1935 (že jde o téhož Josefa, je velmi pravděpodobné, ne jisté)",
+     "overeno": false
+    }
+   ]
   },
   {
    "id": "marie1887",
@@ -143,7 +167,43 @@
     "rok": "1945"
    },
    "pohrben": "Třeština",
-   "nejiste": "Leží ve stejném hrobě jako Alois a Marie Přidalovi. Nejspíš to byla matka Marie Přidalové (rozené Jarmarové), ještě to ověříme v matrice."
+   "nejiste": "Leží ve stejném hrobě jako Alois a Marie Přidalovi. Podle rodného listu z r. 1954 byla matkou Marie Přidalové Aloisie roz. Ficnarová, takže kým Marie Jarmarová byla, zatím nevíme. Mohla to být druhá žena Josefa Jarmary, nebo Aloisie používala jméno Marie."
+  },
+  {
+   "id": "alois_st",
+   "jmeno": "Alois",
+   "prijmeni": "Přidal",
+   "pohlavi": "M",
+   "bydliste": "Haňovice u Litovle",
+   "otazka": "Kdy se narodil pradědeček Alois Přidal z Haňovic a čím se živil?",
+   "nejiste": "V roce 1956 byl předsedou JZD v Haňovicích „A. Přidal“. Nevíme, jestli to byl on.",
+   "pribehy": [
+    {
+     "nadpis": "Tisíciletá mince z pole",
+     "text": "14. března 1956 našel předseda haňovického JZD A. Přidal na čerstvě zoraném poli v trati „U boží muky“ stříbrný denár českého knížete Spytihněva II. z let 1048 až 1054. Jestli to byl pradědeček, zatím nevíme.",
+     "zdroj": "Vlastivědný věstník moravský 2014",
+     "overeno": false
+    }
+   ]
+  },
+  {
+   "id": "frantiska",
+   "jmeno": "Františka",
+   "prijmeni": "Přidalová",
+   "rodne": "Sedlářová",
+   "pohlavi": "Z",
+   "otazka": "Odkud pocházela prababička Františka, rozená Sedlářová?"
+  },
+  {
+   "id": "aloisie_f",
+   "jmeno": "Aloisie",
+   "prijmeni": "Jarmarová",
+   "rodne": "Ficnarová",
+   "pohlavi": "Z",
+   "umrti": {
+    "rok": "před 1954"
+   },
+   "otazka": "Kdy se prababička Aloisie Jarmarová, rozená Ficnarová, narodila a kdy zemřela?"
   },
   {
    "id": "alois1869",
@@ -240,6 +300,15 @@
     "První písemná zmínka pochází z roku 1254.",
     "Jako město se Zábřeh připomíná od roku 1278.",
     "V letech 1622–1848 patřil Lichtenštejnům."
+   ]
+  },
+  {
+   "nazev": "Haňovice",
+   "fakta": [
+    "Vesnice u Litovle, kde se v roce 1911 narodil děda Alois Přidal.",
+    "Roku 1480 koupil díl Haňovic Jan Zoubek ze Zdětína a jeho syn si tu na místě dvora postavil tvrz. Jiný syn, Bernart Zoubek ze Zdětína, byl v letech 1540–41 olomouckým biskupem (Vlastivěda střední a severní Moravy, 1942).",
+    "Přidalové žili v Haňovicích už v 19. století. V roce 1834 se tu narodila Františka Přidalová, sestřenice dědečka spisovatele Jana Čepa (Z paměti literární Olomouce, 2006). Jestli je s námi příbuzná, zatím nevíme.",
+    "V roce 1956 se na haňovickém poli našel stříbrný denár knížete Spytihněva II. z 11. století."
    ]
   }
  ]
